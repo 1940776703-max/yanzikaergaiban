@@ -47514,6 +47514,8 @@ document.addEventListener('gesturechange', function (e) {
 try { if ((e.scale || 1) < 0.995) e.preventDefault(); } catch (e0) {}
 }, { passive: false });
 const _pinUnShrink = function () {
+// 本地二改 v33.4.13 回移：禁用 meta swap 强行拉回，避免视口跳变导致点击乱跳
+return;
 try {
 if (!vv || (vv.scale || 1) >= 0.99 || FIT.kb || document.visibilityState !== 'visible') return;
 if (Date.now() - _pinGestAt < 1600) { setTimeout(_pinUnShrink, 2000); return; }

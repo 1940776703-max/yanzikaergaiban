@@ -12990,3 +12990,10 @@ backdrop-filter:none!important;
 }
 /* 早门移除后 #ageGate 默认 display:none；启动失败时必须让重试按钮可见，否则就是「白屏打不开」 */
 #ageGate.bootfail{display:flex}
+
+/* v33.4.13 回移：触摸设备强制满屏，避免缩放命中521px断点导致点击错位 */
+@media (pointer:coarse){
+.app-shell{max-width:100%!important;width:100%!important;--shell-w:100%!important;height:100vh!important;height:100dvh!important;margin:0!important;border-radius:0!important}
+body:not([data-ap-phonefit=on]) .app-shell{max-width:100%!important;--shell-w:100%!important}
+body:not([data-ap-phonefit=on]){--gutter:16px}
+}
